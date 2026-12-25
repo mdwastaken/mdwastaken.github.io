@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://mdwastaken.github.io/img/persecucion.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23111' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M5 24V8h4l3 7 3-7h4v16h-4v-8l-3 6-3-6v8zm16 0V8h3c8 0 8 16 0 16z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Shantell+Sans:wght@400;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 <header id="barra">
   <a href="#inicio" class="marca" aria-label="MD, volver al inicio">MD</a>
   <nav aria-label="Secciones">
-    <a href="#obra">Obra</a><a href="#proceso">Proceso</a><a href="#tinta">Tinta</a><a href="#contacto">Contacto</a>
+    <a href="#obra">Obra</a><a href="#proceso">Proceso</a><a href="#ciudad">Ciudad</a><a href="#tinta">Tinta</a><a href="#comisiones">Comisiones</a><a href="#contacto">Contacto</a>
   </nav>
 </header>
 
@@ -30,6 +30,7 @@
     <div class="botones">
       <a class="boton" href="#obra">Ver la obra</a>
       <a class="boton claro" href="https://www.instagram.com/mdwastaken/" target="_blank" rel="noopener">Instagram</a>
+      <a class="boton claro" href="https://www.tiktok.com/@mdsketches" target="_blank" rel="noopener">TikTok</a>
     </div>
   </div>
   <svg id="pagina" viewBox="0 0 900 1000" role="img" aria-label="Página de cómic con tres viñetas: un conductor con gorro de la bandera británica, dos personajes en la nieve y Puck sobre el Behelit">
@@ -50,7 +51,10 @@
     <img id="camara" src="img/persecucion.jpg" width="2600" height="1845" alt="Ilustración a color: un todoterreno toma una curva a toda velocidad en un pueblo de casas de colores, perseguido por un coche de policía">
     <div class="rotulo">
       <h2 id="t-viaje">La persecución</h2>
-      <p id="pie" aria-live="off">Propuesta para el concurso #artify35k de Cuadernos Artify. Agosto de 2026.</p>
+      <p>Propuesta para el concurso #artify35k de Cuadernos Artify. Agosto de 2026.</p>
+      <div id="planos" role="group" aria-label="Partes de la ilustración">
+        <button data-k="0">Toda la escena</button><button data-k="1">La huida</button><button data-k="2">La policía</button>
+      </div>
     </div>
   </div>
 </section>
@@ -70,6 +74,21 @@
       <img src="img/puck_lapiz.jpg" width="1000" height="1343" alt="Puck sentado sobre el Behelit, boceto a lápiz">
       <img class="capa" src="img/puck_tinta.jpg" width="1000" height="1343" alt="El mismo dibujo pasado a tinta">
       <img class="capa" src="img/puck_acuarela.jpg" width="1000" height="1343" alt="El dibujo terminado, con el Behelit rojo sobre fondo verde">
+    </div>
+  </div>
+</section>
+
+<section id="ciudad" class="banda negro" aria-labelledby="t-ciudad">
+  <div class="cab"><h2 id="t-ciudad">Lo humano y lo urbano</h2><p>Serie en acuarela y tinta sobre el humano en relación con lo urbano. Toca cualquiera para verla entera.</p></div>
+  <div class="muro" id="muro"></div>
+</section>
+
+<section class="banda marino" aria-labelledby="t-grande">
+  <div class="pieza">
+    <button data-o="urbano/carpa"><img loading="lazy" src="img/urbano/carpa_m.jpg" width="749" height="990" alt="Composición en acuarela con una carpa koi sobre un cielo azul, un hombre dibujando en una pizarra, otro que camina con una caja, un semáforo y una figura inclinada sobre papeles"></button>
+    <div>
+      <h2 id="t-grande">Acuarela en grande</h2>
+      <p>50 × 70 cm, sobre papel Basik de 370 g.</p>
     </div>
   </div>
 </section>
@@ -113,10 +132,49 @@
   </div>
 </section>
 
+<section id="comisiones" class="banda rojo" aria-labelledby="t-comisiones">
+  <div class="encargo">
+    <div>
+      <h2 id="t-comisiones">Pide tu dibujo</h2>
+      <p>¿Tienes un personaje, un retrato o una escena en la cabeza? Cuéntaselo a MD y te lo dibuja.</p>
+      <ol>
+        <li>Rellena la hoja con tu idea.</li>
+        <li>Copia el mensaje y envíaselo por Instagram.</li>
+        <li>Acordáis el precio y el plazo por el chat.</li>
+      </ol>
+    </div>
+    <form id="hoja">
+      <fieldset><legend>¿Qué quieres?</legend>
+        <label><input type="radio" name="que" value="un personaje" checked><span>Personaje</span></label>
+        <label><input type="radio" name="que" value="un retrato"><span>Retrato</span></label>
+        <label><input type="radio" name="que" value="una viñeta o página de cómic"><span>Cómic</span></label>
+        <label><input type="radio" name="que" value="otra cosa"><span>Otra cosa</span></label>
+      </fieldset>
+      <fieldset><legend>¿Con qué acabado?</legend>
+        <label><input type="radio" name="como" value="a lápiz"><span>Lápiz</span></label>
+        <label><input type="radio" name="como" value="a tinta"><span>Tinta</span></label>
+        <label><input type="radio" name="como" value="en acuarela"><span>Acuarela</span></label>
+        <label><input type="radio" name="como" value="en digital a color" checked><span>Digital</span></label>
+      </fieldset>
+      <label class="idea" for="idea">Tu idea</label>
+      <textarea id="idea" rows="4" maxlength="700" required placeholder="Quién sale, qué hace, qué ropa lleva…"></textarea>
+      <button class="boton" type="submit">Copiar mensaje</button>
+      <div id="listo" role="status" hidden>
+        <p id="aviso"></p>
+        <blockquote id="mensaje"></blockquote>
+        <a class="boton" href="https://ig.me/m/mdwastaken" target="_blank" rel="noopener">Abrir su chat de Instagram</a>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section id="contacto" class="banda azul fin" aria-labelledby="t-contacto">
   <h2 id="t-contacto">¿Hablamos?</h2>
-  <p>Escríbele por Instagram. Allí sube también lo último que va dibujando.</p>
-  <a class="boton grande" href="https://www.instagram.com/mdwastaken/" target="_blank" rel="noopener">@mdwastaken</a>
+  <p>Escríbele por Instagram y mira en TikTok lo que va dibujando.</p>
+  <div class="botones">
+    <a class="boton grande" href="https://www.instagram.com/mdwastaken/" target="_blank" rel="noopener"><small>Instagram</small>@mdwastaken</a>
+    <a class="boton grande claro" href="https://www.tiktok.com/@mdsketches" target="_blank" rel="noopener"><small>TikTok</small>@mdsketches</a>
+  </div>
 </section>
 </main>
 
