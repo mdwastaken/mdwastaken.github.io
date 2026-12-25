@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD, ilustrador</title>
-<meta name="claude:search" content="Portfolio web de un artista de ilustración, cómic y manga. Se recorre como un cómic: viñetas diagonales, una cámara que viaja por una ilustración, un dibujo que pasa de lápiz a acuarela y una galería ampliable. Colores planos sacados de cada obra.">
+<meta name="claude:search" content="Portfolio web de un artista de ilustración, cómic y manga. Se recorre como un cómic: viñetas diagonales, una cámara que viaja por una ilustración, un dibujo que pasa de lápiz a acuarela y una galería ampliable. Fondo beige con sigilos, enredaderas y grabados de caballos y tigres en naranja, azul y magenta.">
 <meta name="description" content="Daniel Miguel Portillo (MD). Ilustración, cómic y manga: obra digital, tinta y acuarela.">
 <meta property="og:title" content="MD · Ilustración, cómic y manga">
 <meta property="og:image" content="https://mdwastaken.github.io/img/persecucion.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23111' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M5 24V8h4l3 7 3-7h4v16h-4v-8l-3 6-3-6v8zm16 0V8h3c8 0 8 16 0 16z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Shantell+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Limelight&family=Playfair+Display:ital,wght@1,900&family=Rye&family=Ultra&family=UnifrakturCook:wght@700&text=MD&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -24,8 +25,13 @@
 
 <main>
 <section id="inicio" class="banda azul">
+  <i class="m sigilo-ancho a" aria-hidden="true"></i>
+  <i class="m tigre b naranja" aria-hidden="true"></i>
+  <i class="m encabritado c magenta" aria-hidden="true"></i>
+  <i class="m hiedra-alta d" aria-hidden="true"></i>
+  <i class="m hiedra-alta e" aria-hidden="true"></i>
   <div class="presenta">
-    <h1>MD</h1>
+    <h1 id="md" aria-label="MD"><span class="letra" aria-hidden="true"><span class="rec r0 on">M</span></span><span class="letra" aria-hidden="true"><span class="rec r3 on">D</span></span></h1>
     <p>Ilustración, cómic y manga. En la tableta, a tinta y en acuarela.</p>
     <div class="botones">
       <a class="boton" href="#obra">Ver la obra</a>
@@ -46,7 +52,7 @@
   </svg>
 </section>
 
-<section id="obra" class="viaje azul" aria-labelledby="t-viaje">
+<section id="obra" class="viaje naranja" aria-labelledby="t-viaje">
   <div class="fijo">
     <img id="camara" src="img/persecucion.jpg" width="2600" height="1845" alt="Ilustración a color: un todoterreno toma una curva a toda velocidad en un pueblo de casas de colores, perseguido por un coche de policía">
     <div class="rotulo">
@@ -59,8 +65,10 @@
   </div>
 </section>
 
-<section id="proceso" class="proceso verde" aria-labelledby="t-puck">
+<section id="proceso" class="proceso magenta arena" aria-labelledby="t-puck">
   <div class="fijo">
+  <i class="m sigilo-alto a" aria-hidden="true"></i>
+  <i class="m hiedra-ancha b azul" aria-hidden="true"></i>
     <div class="texto">
       <h2 id="t-puck">Puck y el Behelit</h2>
       <p>De <cite>Berserk</cite>. Acuarela, acrílico y tinta china sobre cuaderno. Agosto de 2026.</p>
@@ -78,12 +86,16 @@
   </div>
 </section>
 
-<section id="ciudad" class="banda negro" aria-labelledby="t-ciudad">
+<section id="ciudad" class="banda azul" aria-labelledby="t-ciudad">
+  <i class="m galope a" aria-hidden="true"></i>
+  <i class="m sigilo-ancho b naranja" aria-hidden="true"></i>
   <div class="cab"><h2 id="t-ciudad">Lo humano y lo urbano</h2><p>Serie en acuarela y tinta sobre el humano en relación con lo urbano. Toca cualquiera para verla entera.</p></div>
   <div class="muro" id="muro"></div>
 </section>
 
-<section class="banda marino" aria-labelledby="t-grande">
+<section id="grande-formato" class="banda naranja arena" aria-labelledby="t-grande">
+  <i class="m tigre a" aria-hidden="true"></i>
+  <i class="m hiedra-alta b azul" aria-hidden="true"></i>
   <div class="pieza">
     <button data-o="urbano/carpa"><img loading="lazy" src="img/urbano/carpa_m.jpg" width="749" height="990" alt="Composición en acuarela con una carpa koi sobre un cielo azul, un hombre dibujando en una pizarra, otro que camina con una caja, un semáforo y una figura inclinada sobre papeles"></button>
     <div>
@@ -93,7 +105,9 @@
   </div>
 </section>
 
-<section class="banda rojo" aria-labelledby="t-futbol">
+<section id="futbol" class="banda magenta" aria-labelledby="t-futbol">
+  <i class="m sigilo-estrella a" aria-hidden="true"></i>
+  <i class="m hiedra-ancha b" aria-hidden="true"></i>
   <div class="futbol">
     <div>
       <h2 id="t-futbol">España 2, Francia 0</h2>
@@ -108,12 +122,16 @@
   </div>
 </section>
 
-<section id="tinta" class="banda blanco" aria-labelledby="t-tinta">
+<section id="tinta" class="banda naranja arena" aria-labelledby="t-tinta">
+  <i class="m sigilo-ancho a" aria-hidden="true"></i>
+  <i class="m encabritado b azul" aria-hidden="true"></i>
   <div class="cab"><h2 id="t-tinta">Blanco y negro</h2><p>Personajes, viñetas y retratos de línea. Toca cualquiera para verlo entero.</p></div>
   <div class="manga" id="manga"></div>
 </section>
 
-<section class="banda menta" aria-labelledby="t-dragon">
+<section id="dragon" class="banda azul" aria-labelledby="t-dragon">
+  <i class="m tigre a magenta" aria-hidden="true"></i>
+  <i class="m hiedra-alta b" aria-hidden="true"></i>
   <div class="dragon">
     <a class="movil" href="https://www.instagram.com/mdwastaken/reel/DcqrmzNMHvo/" target="_blank" rel="noopener"><img loading="lazy" src="img/dragon.jpg" width="360" height="640" alt="Chico de pelo gris y ojos amarillos con un dragón turquesa detrás"></a>
     <div>
@@ -124,7 +142,9 @@
   </div>
 </section>
 
-<section class="banda papel" aria-labelledby="t-cuaderno">
+<section id="cuaderno" class="banda naranja arena" aria-labelledby="t-cuaderno">
+  <i class="m sigilo-alto a" aria-hidden="true"></i>
+  <i class="m hiedra-ancha b" aria-hidden="true"></i>
   <div class="cuaderno">
     <div><h2 id="t-cuaderno">Dream Big</h2><p>Boceto a lápiz a doble página, con las letras en naranja. Febrero de 2026.</p></div>
     <button data-o="dream_pagina"><img loading="lazy" src="img/dream_pagina.jpg" width="1200" height="1600" alt="Doble página de cuaderno con un hombre caminando y el título Dream Big en naranja"></button>
@@ -132,7 +152,9 @@
   </div>
 </section>
 
-<section id="comisiones" class="banda rojo" aria-labelledby="t-comisiones">
+<section id="comisiones" class="banda magenta" aria-labelledby="t-comisiones">
+  <i class="m galope a" aria-hidden="true"></i>
+  <i class="m sigilo-estrella b azul" aria-hidden="true"></i>
   <div class="encargo">
     <div>
       <h2 id="t-comisiones">Pide tu dibujo</h2>
@@ -168,7 +190,10 @@
   </div>
 </section>
 
-<section id="contacto" class="banda azul fin" aria-labelledby="t-contacto">
+<section id="contacto" class="banda azul fin arena" aria-labelledby="t-contacto">
+  <i class="m sigilo-ancho a" aria-hidden="true"></i>
+  <i class="m tigre b naranja" aria-hidden="true"></i>
+  <i class="m encabritado c magenta" aria-hidden="true"></i>
   <h2 id="t-contacto">¿Hablamos?</h2>
   <p>Escríbele por Instagram y mira en TikTok lo que va dibujando.</p>
   <div class="botones">
@@ -181,6 +206,7 @@
 <footer>
   <p>Daniel Miguel Portillo, MD. Todas las ilustraciones son suyas.</p>
   <p>Los personajes de otras series pertenecen a sus autores; aquí aparecen como dibujos de fan.</p>
+  <p>Fondos: grabados de Antonio Tempesta (Rijksmuseum) y de «Engravings of lions, tigers…», de dominio público.</p>
 </footer>
 
 <dialog id="visor" aria-label="Obra ampliada">

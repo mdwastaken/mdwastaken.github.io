@@ -35,6 +35,22 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = t => t * t * (3 - 2 * t);
 
+// MD de la portada: cada letra va cambiando de recorte (r0…r7 en estilo.css), nunca las dos iguales
+const LETRA_PEQUENA = 'Ilustración, cómic y manga. En la tableta, a tinta y en acuarela. Personajes, viñetas y retratos de línea. Lo humano y lo urbano. '.repeat(14);
+const RECORTES = 8, letras = $$('#md .letra').map((el, i) => {
+  const l = el.textContent.trim();
+  el.innerHTML = Array.from({ length: RECORTES }, (_, k) => `<span class="rec r${k}${k === i * 3 ? ' on' : ''}" data-t="${LETRA_PEQUENA.slice(i * 40 + k * 23)}">${l}</span>`).join('');
+  return { hijos: [...el.children], k: i * 3 };
+});
+let turno = 0;
+setInterval(() => {
+  if (quieto.matches || document.hidden || scrollY > innerHeight) return;
+  const x = letras[turno++ % 2];
+  x.hijos[x.k].classList.remove('on'); x.k = (x.k + 1) % RECORTES;
+  if (x.k === letras[turno % 2].k) x.k = (x.k + 1) % RECORTES;
+  x.hijos[x.k].classList.add('on');
+}, 600);
+
 $('#manga').innerHTML = TINTA.map(x =>
   `<button data-o="${x.f}" style="--c:${x.c};--m:${x.m};--a:${x.a};${x.o ? `--o:${x.o}` : ''}"><img loading="lazy" src="img/${x.f}.jpg" alt=""><span>${x.t}</span></button>`).join('');
 
