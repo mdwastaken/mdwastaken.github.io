@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Miguel, ilustrador</title>
+<meta name="claude:search" content="Portfolio web de un artista de ilustración, cómic y manga. Se recorre como un cómic: viñetas diagonales, una cámara que viaja por una ilustración, un dibujo que pasa de lápiz a acuarela y una galería ampliable. Colores planos sacados de cada obra.">
+<meta name="description" content="Daniel Miguel Portillo (MD). Ilustración, cómic y manga: obra digital, tinta y acuarela.">
+<meta property="og:title" content="Daniel Miguel · Ilustración, cómic y manga">
+<meta property="og:image" content="https://dmp01112008-spec.github.io/mdwastaken.github.io/img/persecucion.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23111' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M5 24V8h4l3 7 3-7h4v16h-4v-8l-3 6-3-6v8zm16 0V8h3c8 0 8 16 0 16z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#obra">Saltar a la obra</a>
+<header id="barra">
+  <a href="#inicio" class="marca" aria-label="MD, volver al inicio">MD</a>
+  <nav aria-label="Secciones">
+    <a href="#obra">Obra</a><a href="#proceso">Proceso</a><a href="#tinta">Tinta</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="banda azul">
+  <div class="presenta">
+    <h1>Daniel<br>Miguel</h1>
+    <p>Ilustración, cómic y manga. En la tableta, a tinta y en acuarela.</p>
+    <div class="botones">
+      <a class="boton" href="#obra">Ver la obra</a>
+      <a class="boton claro" href="https://www.instagram.com/mdwastaken/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <svg id="pagina" viewBox="0 0 900 1000" role="img" aria-label="Página de cómic con tres viñetas: un conductor con gorro de la bandera británica, dos personajes en la nieve y Puck sobre el Behelit">
+    <defs>
+      <clipPath id="v1"><path d="M20 20H880V430L20 560Z"/></clipPath>
+      <clipPath id="v2"><path d="M20 590L520 514L440 980H20Z"/></clipPath>
+      <clipPath id="v3"><path d="M552 509L880 460V980H472Z"/></clipPath>
+    </defs>
+    <path d="M0 0H900V1000H0Z" fill="#fff"/>
+    <g class="vin" style="--dx:120px;--dy:-60px"><g clip-path="url(#v1)"><image data-p=".05" href="img/persecucion_piloto.jpg" x="-20" y="-30" width="940" height="660" preserveAspectRatio="xMidYMid slice"/></g><path class="borde" d="M20 20H880V430L20 560Z"/></g>
+    <g class="vin" style="--dx:-120px;--dy:60px;--t:.14s"><g clip-path="url(#v2)"><image data-p="-.04" href="img/nieve.jpg" x="-30" y="480" width="590" height="560" preserveAspectRatio="xMidYMid slice"/></g><path class="borde" d="M20 590L520 514L440 980H20Z"/></g>
+    <g class="vin" style="--dx:120px;--dy:80px;--t:.28s"><g clip-path="url(#v3)"><image data-p=".04" href="img/puck_acuarela.jpg" x="420" y="425" width="480" height="640" preserveAspectRatio="xMidYMid slice"/></g><path class="borde" d="M552 509L880 460V980H472Z"/></g>
+  </svg>
+</section>
+
+<section id="obra" class="viaje azul" aria-labelledby="t-viaje">
+  <div class="fijo">
+    <img id="camara" src="img/persecucion.jpg" width="2600" height="1845" alt="Ilustración a color: un todoterreno toma una curva a toda velocidad en un pueblo de casas de colores, perseguido por un coche de policía">
+    <div class="rotulo">
+      <h2 id="t-viaje">La persecución</h2>
+      <p id="pie" aria-live="off">Propuesta para el concurso #artify35k de Cuadernos Artify. Agosto de 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="proceso verde" aria-labelledby="t-puck">
+  <div class="fijo">
+    <div class="texto">
+      <h2 id="t-puck">Puck y el Behelit</h2>
+      <p>De <cite>Berserk</cite>. Acuarela, acrílico y tinta china sobre cuaderno. Agosto de 2026.</p>
+      <ol id="fases">
+        <li><button data-f="0"><b>I came</b> Lápiz</button></li>
+        <li><button data-f="1"><b>I saw</b> Tinta</button></li>
+        <li><button data-f="2"><b>I conquered</b> Color</button></li>
+      </ol>
+    </div>
+    <div class="lamina" id="lamina">
+      <img src="img/puck_lapiz.jpg" width="1000" height="1343" alt="Puck sentado sobre el Behelit, boceto a lápiz">
+      <img class="capa" src="img/puck_tinta.jpg" width="1000" height="1343" alt="El mismo dibujo pasado a tinta">
+      <img class="capa" src="img/puck_acuarela.jpg" width="1000" height="1343" alt="El dibujo terminado, con el Behelit rojo sobre fondo verde">
+    </div>
+  </div>
+</section>
+
+<section class="banda rojo" aria-labelledby="t-futbol">
+  <div class="futbol">
+    <div>
+      <h2 id="t-futbol">España 2, Francia 0</h2>
+      <p>Dibujado para celebrar que la selección quedaba a un paso de la segunda estrella. Julio de 2026.</p>
+      <div class="detalles">
+        <button data-o="futbol_camiseta"><img loading="lazy" src="img/futbol_camiseta.jpg" width="900" height="1200" alt="Detalle de la camiseta y el escudo"></button>
+        <button data-o="futbol_bota"><img loading="lazy" src="img/futbol_bota.jpg" width="900" height="1200" alt="Detalle de la mano y la bota"></button>
+        <button data-o="futbol_balon"><img loading="lazy" src="img/futbol_balon.jpg" width="900" height="1200" alt="Detalle de la pierna y el balón"></button>
+      </div>
+    </div>
+    <button class="cromo" data-o="futbol"><img loading="lazy" src="img/futbol.jpg" width="1425" height="1900" alt="Jugador rubio con la camiseta de España preparándose para golpear el balón"></button>
+  </div>
+</section>
+
+<section id="tinta" class="banda blanco" aria-labelledby="t-tinta">
+  <div class="cab"><h2 id="t-tinta">Blanco y negro</h2><p>Personajes, viñetas y retratos de línea. Toca cualquiera para verlo entero.</p></div>
+  <div class="manga" id="manga"></div>
+</section>
+
+<section class="banda menta" aria-labelledby="t-dragon">
+  <div class="dragon">
+    <a class="movil" href="https://www.instagram.com/mdwastaken/reel/DcqrmzNMHvo/" target="_blank" rel="noopener"><img loading="lazy" src="img/dragon.jpg" width="360" height="640" alt="Chico de pelo gris y ojos amarillos con un dragón turquesa detrás"></a>
+    <div>
+      <h2 id="t-dragon">El mismo dibujo, otra vez</h2>
+      <p>Una reimaginación de la ilustración que hizo cuando compró su iPad.</p>
+      <a class="boton" href="https://www.instagram.com/mdwastaken/reel/DcqrmzNMHvo/" target="_blank" rel="noopener">Ver el vídeo en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="banda papel" aria-labelledby="t-cuaderno">
+  <div class="cuaderno">
+    <div><h2 id="t-cuaderno">Dream Big</h2><p>Boceto a lápiz a doble página, con las letras en naranja. Febrero de 2026.</p></div>
+    <button data-o="dream_pagina"><img loading="lazy" src="img/dream_pagina.jpg" width="1200" height="1600" alt="Doble página de cuaderno con un hombre caminando y el título Dream Big en naranja"></button>
+    <button data-o="dream_perfil"><img loading="lazy" src="img/dream_perfil.jpg" width="1200" height="1600" alt="Detalle del perfil del personaje, a lápiz"></button>
+  </div>
+</section>
+
+<section id="contacto" class="banda azul fin" aria-labelledby="t-contacto">
+  <h2 id="t-contacto">¿Hablamos?</h2>
+  <p>Escríbele por Instagram. Allí sube también lo último que va dibujando.</p>
+  <a class="boton grande" href="https://www.instagram.com/mdwastaken/" target="_blank" rel="noopener">@mdwastaken</a>
+</section>
+</main>
+
+<footer>
+  <p>Daniel Miguel Portillo, MD. Todas las ilustraciones son suyas.</p>
+  <p>Los personajes de otras series pertenecen a sus autores; aquí aparecen como dibujos de fan.</p>
+</footer>
+
+<dialog id="visor" aria-label="Obra ampliada">
+  <button class="cierra" id="cierra" aria-label="Cerrar">✕</button>
+  <button class="pasa ant" id="ant" aria-label="Anterior">‹</button>
+  <figure><img id="grande" alt=""><figcaption id="leyenda"></figcaption></figure>
+  <button class="pasa sig" id="sig" aria-label="Siguiente">›</button>
+</dialog>
+<script src="web.js"></script>
+</body>
+</html>
