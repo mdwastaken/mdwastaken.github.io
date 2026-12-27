@@ -1,39 +1,38 @@
 {
-// Para añadir una obra: guarda la imagen en img/ y añade una línea aquí.
-// c = ancho en ordenador (de 12), m = ancho en móvil (de 12), a = proporción, o = qué parte se ve.
+// Para añadir una obra: guarda la imagen en img/ y añade una línea aquí con su ancho y su alto.
+// Cada fila ocupa todo el ancho y ninguna imagen se recorta: el alto sale solo de sus proporciones.
+// fig = usa el recorte de img/trama/ sobre un fondo (rojo, amarillo, azul o magenta)
 const TINTA = [
-  { f: 'nieve', t: 'En la nieve', c: 7, m: 12, a: '7/5', o: '50% 22%' },
-  { f: 'caida', t: 'La caída', c: 5, m: 12, a: '5/5.04', o: '50% 32%' },
-  { f: 'law', t: 'Trafalgar Law', c: 4, m: 6, a: '3/4', o: '60% 20%' },
-  { f: 'capa', t: 'La capa', c: 4, m: 6, a: '3/4' },
-  { f: 'dos_vinetas', t: 'Dos viñetas', c: 4, m: 12, a: '3/4', o: '50% 50%' },
-  { f: 'retrato_colgante', t: 'Retrato con colgante', c: 7, m: 6, a: '7/5', o: '50% 30%' },
-  { f: 'retrato_movil', t: 'Frente al espejo', c: 5, m: 6, a: '5/5.04', o: '50% 30%' },
+  [{ titulo: 'Blanco <b>y negro</b>', texto: 'Personajes, viñetas y retratos de línea. <b>Toca cualquiera para ampliarla.</b>', w: 100, h: 100 },
+   { f: 'nieve', t: 'En la nieve', w: 1700, h: 1700 }, { f: 'caida', t: 'La caída', w: 1080, h: 1440 }],
+  [{ f: 'law', t: 'Trafalgar Law', w: 1080, h: 1440, fig: 'amarillo' }, { f: 'dos_vinetas', t: 'Dos viñetas', w: 1112, h: 1440 },
+   { f: 'capa', t: 'La capa', w: 1080, h: 1440, fig: 'rojo' }],
+  [{ f: 'retrato_colgante', t: 'Retrato con colgante', w: 1440, h: 1440, fig: 'magenta' }, { sfx: 'ゴゴゴ', w: 1080, h: 1440 },
+   { f: 'retrato_movil', t: 'Frente al espejo', w: 1080, h: 1440, fig: 'azul' }],
 ];
-// Serie urbana, por filas. a = ancho dividido entre alto; d = descripción
+// Serie urbana. d = descripción
 const CIUDAD = [
-  [{ f: 'cafe', a: 1.426, d: 'Dos mujeres en la terraza de un café, con una cerveza y un cóctel en la mesa' },
-   { f: 'anden', a: .706, d: 'Una persona con maleta espera en un andén azul y rosa junto al tren' },
-   { f: 'escaleras', a: .706, d: 'Joven con capucha roja y mala cara en las escaleras del metro' }],
-  [{ f: 'barra', a: .688, d: 'Dos personas se miran de reojo a los lados de la barra del vagón' },
-   { f: 'bazar', a: 1.418, d: 'Tres personas de noche ante un bazar abierto 24 horas' },
-   { f: 'vagon', a: 1.439, d: 'Mujer con auriculares en un vagón mientras una pareja charla detrás' }],
-  [{ f: 'paseo', a: .7, d: 'Mujer pelirroja con gafas toma café en una calle de edificios amarillos' },
-   { f: 'bano', a: .709, d: 'Joven dormido sobre la lavadora en un baño verde' },
-   { f: 'gorra', a: 1.426, d: 'Joven con gorra se tapa el sol en una calle con coches y señales' }],
-  [{ f: 'beso', a: 1.427, d: 'Una mujer besa en la mejilla a otra con gafas en un bar' },
-   { f: 'siesta', a: 1.423, d: 'Joven dormida en la cama junto a unos auriculares y un cuaderno' },
-   { f: 'mercado', a: .692, d: 'Joven rubio coge unos botes en el pasillo de una tienda' }],
+  [{ titulo: 'Lo humano <b>y lo urbano</b>', texto: 'Serie en <b>acuarela y tinta</b> sobre el humano en relación con lo urbano.', w: 125, h: 100 },
+   { f: 'cafe', w: 990, h: 694, d: 'Dos mujeres en la terraza de un café, con una cerveza y un cóctel en la mesa' },
+   { f: 'anden', w: 699, h: 990, d: 'Una persona con maleta espera en un andén azul y rosa junto al tren' }],
+  [{ f: 'escaleras', w: 699, h: 990, d: 'Joven con capucha roja y mala cara en las escaleras del metro' },
+   { f: 'bazar', w: 990, h: 697, d: 'Tres personas de noche ante un bazar abierto 24 horas' },
+   { f: 'barra', w: 681, h: 990, d: 'Dos personas se miran de reojo a los lados de la barra del vagón' }],
+  [{ f: 'vagon', w: 990, h: 688, d: 'Mujer con auriculares en un vagón mientras una pareja charla detrás' },
+   { f: 'paseo', w: 693, h: 990, d: 'Mujer pelirroja con gafas toma café en una calle de edificios amarillos' },
+   { f: 'bano', w: 701, h: 990, d: 'Joven dormido sobre la lavadora en un baño verde' }],
+  [{ f: 'mercado', w: 685, h: 990, d: 'Joven rubio coge unos botes en el pasillo de una tienda' },
+   { f: 'gorra', w: 990, h: 694, d: 'Joven con gorra se tapa el sol en una calle con coches y señales' }],
+  [{ f: 'beso', w: 990, h: 693, d: 'Una mujer besa en la mejilla a otra con gafas en un bar' },
+   { f: 'siesta', w: 990, h: 695, d: 'Joven dormida en la cama junto a unos auriculares y un cuaderno' }],
 ];
-const OTRAS = [
-  { f: 'futbol', t: 'España 2, Francia 0' }, { f: 'futbol_camiseta', t: 'España 2, Francia 0: la camiseta' },
-  { f: 'futbol_bota', t: 'España 2, Francia 0: la bota' }, { f: 'futbol_balon', t: 'España 2, Francia 0: el balón' },
-  { f: 'dream_pagina', t: 'Dream Big' }, { f: 'dream_perfil', t: 'Dream Big: detalle' },
+const SUELTAS = [
+  { f: 'persecucion', t: 'La persecución' }, { f: 'puck_lapiz', t: 'Puck y el Behelit: lápiz' }, { f: 'puck_tinta', t: 'Puck y el Behelit: tinta' },
+  { f: 'puck_acuarela', t: 'Puck y el Behelit: color' },
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const suave = t => t * t * (3 - 2 * t);
+document.documentElement.classList.add('js');
 
 // MD de la portada: cada letra va cambiando de recorte (r0…r7 en estilo.css), nunca las dos iguales
 const LETRA_PEQUENA = 'Ilustración, cómic y manga. En la tableta, a tinta y en acuarela. Personajes, viñetas y retratos de línea. Lo humano y lo urbano. '.repeat(14);
@@ -51,15 +50,37 @@ setInterval(() => {
   x.hijos[x.k].classList.add('on');
 }, 600);
 
-$('#manga').innerHTML = TINTA.map(x =>
-  `<button data-o="${x.f}" style="--c:${x.c};--m:${x.m};--a:${x.a};${x.o ? `--o:${x.o}` : ''}"><img loading="lazy" src="img/${x.f}.jpg" alt=""><span>${x.t}</span></button>`).join('');
+// Muros de viñetas
+const vineta = x => {
+  const est = `style="--a:${(x.w / x.h).toFixed(4)}"`, cl = x.w >= x.h ? ' ancha' : '';
+  if (x.titulo) return `<div class="celda rotulo${cl}" ${est}><div><h2>${x.titulo}</h2><p>${x.texto}</p></div></div>`;
+  if (x.sfx) return `<div class="celda grito" ${est} aria-hidden="true"><span>${[...x.sfx].join('<br>')}</span></div>`;
+  const src = x.fig ? `img/trama/${x.f}.webp` : x.t ? `img/${x.f}.jpg` : `img/urbano/${x.f}_m.jpg`;
+  return `<button class="celda${cl}${x.fig ? ' fig ' + x.fig : ''}" ${est} data-o="${x.t ? '' : 'urbano/'}${x.f}"><img loading="lazy" src="${src}" width="${x.w}" height="${x.h}" alt="${x.d || x.t}"></button>`;
+};
+const muro = filas => filas.map(f => `<div class="fila">${f.map(vineta).join('')}</div>`).join('');
+$('#manga').innerHTML = muro(TINTA);
+$('#muro').innerHTML = muro(CIUDAD);
+const obras = l => l.flat().filter(x => x.f);
+const URBANO = obras(CIUDAD).map((x, i, l) => ({ f: 'urbano/' + x.f, t: `Lo humano y lo urbano, ${i + 1} de ${l.length}`, d: x.d }));
 
-$('#muro').innerHTML = CIUDAD.map(fila => `<div>${fila.map(x =>
-  `<button data-o="urbano/${x.f}" class="${x.a > 1 ? 'ancha' : ''}" style="--a:${x.a}"><img loading="lazy" src="img/urbano/${x.f}_m.jpg" alt="${x.d}"></button>`).join('')}</div>`).join('');
-const URBANO = CIUDAD.flat().map((x, i, l) => ({ f: 'urbano/' + x.f, t: `Lo humano y lo urbano, ${i + 1} de ${l.length}`, d: x.d }));
+// Menú de letras recortadas: cada letra lleva una de seis formas (l0…l5 en estilo.css)
+$$('[data-p5]').forEach((el, k) => {
+  const txt = el.textContent;
+  el.setAttribute('aria-label', txt); el.setAttribute('role', 'text');
+  el.innerHTML = [...txt].map((c, i) => `<span class="l${(i * 5 + k * 2 + (i >> 1)) % 6}" aria-hidden="true">${(i + k) % 4 === 2 ? c.toLowerCase() : c.toUpperCase()}</span>`).join('');
+});
+$$('.menu5').forEach(m => {
+  const as = [...m.querySelectorAll('a')], marca = a => as.forEach(x => x.classList.toggle('on', x === a));
+  marca(as[0]);
+  as.forEach((a, i) => {
+    a.addEventListener('pointerenter', () => marca(a)); a.addEventListener('focus', () => marca(a));
+    a.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); as[(i + d + as.length) % as.length].focus(); } });
+  });
+});
 
 // Visor
-const todas = [...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, ...OTRAS.slice(0, 4), ...TINTA, ...OTRAS.slice(4)], visor = $('#visor');
+const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }], visor = $('#visor');
 let n = 0;
 const pon = i => {
   n = (i + todas.length) % todas.length;
@@ -75,48 +96,9 @@ let x0 = null;
 visor.addEventListener('pointerdown', e => { x0 = e.clientX; });
 visor.addEventListener('pointerup', e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 60) pon(n + (d < 0 ? 1 : -1)); x0 = null; });
 
-// Cámara que recorre la ilustración: x, y = punto que mira; z = acercamiento
-const PLANOS = [
-  { x: .5, y: .5, z: 0 },      // toda la escena
-  { x: .43, y: .46, z: 2.3 },  // la huida
-  { x: .83, y: .62, z: 2.6 },  // la policía
-  { x: .5, y: .5, z: 0 },      // toda la escena otra vez
-];
-const IW = 2600, IH = 1845, camara = $('#camara'), viaje = $('.viaje'), proceso = $('.proceso'), capas = $$('.capa'), fases = $$('#fases button'), planos = $$('#planos button');
-const avance = el => { const r = el.getBoundingClientRect(); return lim(-r.top / (r.height - innerHeight)); };
-const encuadre = q => {
-  const w = innerWidth, h = innerHeight, cubre = Math.max(w / IW, h / IH), entra = Math.min(w / IW, (h - 56) / IH);
-  const s = q.z ? cubre * (w < h ? q.z * .62 : q.z * .72) : (w < h ? entra : cubre);
-  const eje = (t, i, f) => t * s <= i ? (i - t * s) / 2 : lim(i / 2 - f * t * s, i - t * s, 0);
-  return [s, eje(IW, w, q.x), eje(IH, h, q.y)];
-};
-let plano = -1, fase = -1, kv = null;
-const pinta = () => {
-  // El viaje
-  // La cámara sigue al dedo o a la rueda con un poco de inercia
-  const meta = quieto.matches ? 0 : avance(viaje) * 3;
-  kv = kv === null || quieto.matches ? meta : kv + (meta - kv) * .16;
-  if (Math.abs(meta - kv) < .001) kv = meta; else cuadro();
-  const k = kv, i = Math.min(2, Math.floor(k)), u = suave(k - i);
-  const A = encuadre(PLANOS[i]), B = encuadre(PLANOS[i + 1]);
-  const s = A[0] * (B[0] / A[0]) ** u, v = Math.abs(B[0] - A[0]) < 1e-4 ? u : (s - A[0]) / (B[0] - A[0]);
-  camara.style.transform = `translate(${A[1] + (B[1] - A[1]) * v}px,${A[2] + (B[2] - A[2]) * v}px) scale(${s})`;
-  const np = Math.round(k) % 3;
-  if (np !== plano) { plano = np; planos.forEach((b, j) => { b.classList.toggle('on', j === np); b.setAttribute('aria-pressed', j === np); }); }
-  // Lápiz, tinta, color
-  const q = avance(proceso);
-  capas[0].style.setProperty('--r', lim((q - .12) / .28) * 100 + '%');
-  capas[1].style.setProperty('--r', lim((q - .52) / .34) * 100 + '%');
-  const nf = q < .3 ? 0 : q < .72 ? 1 : 2;
-  if (nf !== fase) { fase = nf; fases.forEach((b, j) => { b.classList.toggle('on', j === nf); b.setAttribute('aria-pressed', j === nf); }); }
-  // Profundidad de las viñetas de portada
-  if (!quieto.matches && scrollY < innerHeight * 1.2) $$('#pagina image').forEach(m => m.setAttribute('transform', `translate(0 ${lim(scrollY * m.dataset.p, -40, 40)})`));
-};
-let pide = 0;
-const cuadro = () => { if (!pide) pide = requestAnimationFrame(() => { pide = 0; pinta(); }); };
-planos.forEach((b, j) => b.addEventListener('click', () => scrollTo({ top: viaje.offsetTop + (viaje.offsetHeight - innerHeight) * j / 3, behavior: 'smooth' })));
-addEventListener('scroll', cuadro, { passive: true }); addEventListener('resize', cuadro); pinta();
-fases.forEach((b, j) => b.addEventListener('click', () => scrollTo({ top: proceso.offsetTop + (proceso.offsetHeight - innerHeight) * [0, .45, .95][j], behavior: quieto.matches ? 'auto' : 'smooth' })));
+// Las piezas entran desde su lado al llegar a ellas
+const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); entra.unobserve(e.target); } }), { rootMargin: '0px 0px -12%' });
+$$('.entra').forEach(e => entra.observe(e));
 
 // Comisiones: prepara el mensaje, lo copia y enseña el enlace al chat
 $('#hoja').addEventListener('submit', async e => {
@@ -138,7 +120,7 @@ $('#hoja').addEventListener('submit', async e => {
 $('#hoja').addEventListener('input', () => { $('#listo').hidden = true; });
 
 // Sección actual en el menú
-const enlaces = $$('nav a');
+const enlaces = $$('#barra nav a');
 const mira = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('aqui', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50%' });
 $$('section[id]').forEach(s => mira.observe(s));
 }
