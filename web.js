@@ -80,7 +80,7 @@ $$('.menu5').forEach(m => {
 });
 
 // Visor
-const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }], visor = $('#visor');
+const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }, { f: 'iron_man', t: 'Iron Man' }], visor = $('#visor');
 let n = 0;
 const pon = i => {
   n = (i + todas.length) % todas.length;

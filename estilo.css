@@ -154,6 +154,12 @@ button img{transition:filter .2s}
 #cuaderno h2{font:400 clamp(48px,4.5vw,80px)/.9 "Rubik Spray Paint",cursive;rotate:-5deg}
 #cuaderno button{outline:5px solid var(--tinta)}#cuaderno img{width:100%}
 
+/* Iron Man */
+#iron-man{background:var(--amarillo)}#iron-man .foco{--t:var(--naranja);--x:78%;--y:45%}
+.alreves{grid-template-columns:1fr auto}#iron-man .lam{--s:var(--rojo)}
+#iron-man .txt{background:var(--tinta);color:var(--crema)}
+#iron-man h2{font:400 clamp(54px,7.4vw,124px)/.88 Bungee,sans-serif;color:var(--rojo);-webkit-text-stroke:.05em var(--crema);paint-order:stroke fill;rotate:-3deg}
+
 /* Comisiones */
 #comisiones{background:var(--azul);color:#fff}#comisiones .foco{--t:#0c2a86;--x:80%}
 .encargo{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:6vw;align-items:center;max-width:1320px;margin:auto}
@@ -215,7 +221,7 @@ dialog :focus-visible{outline-color:var(--azul)}
   .final .menu5{font-size:min(13vw,84px)}.final .menu5 li:nth-child(1){margin-left:.1em}
   .heroe{position:static;height:auto;width:min(72vw,440px);margin:6px 0 0 auto}
   .entrada .foco{--x:50%;--y:100%}
-  .carrera,.medida,.golazo,.encargo,.final,.doble{grid-template-columns:1fr;gap:34px}
+  .carrera,.medida,.golazo,.alreves,.encargo,.final,.doble{grid-template-columns:1fr;gap:34px}
   #obra .txt{box-shadow:0 0 24px 18px var(--tinta)}.lam{border-width:6px}
   .subida{grid-template-columns:1fr 1.2fr;row-gap:26px}.subida .txt{grid-area:1/1/2/3}.subida figure:nth-of-type(3){grid-area:3/1/4/3}
   .subida figcaption{flex-wrap:wrap;gap:0 .5em}#proceso .puntos{--h:620px}
