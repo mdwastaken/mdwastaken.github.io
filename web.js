@@ -34,12 +34,12 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 
-// MD de la portada: cada letra va cambiando de recorte (r0…r7 en estilo.css), nunca las dos iguales
+// MD de la portada: cada letra va cambiando de recorte (r0…r15 en estilo.css: 0-7 papel, 8-15 dibujos), nunca las dos iguales
 const LETRA_PEQUENA = 'Ilustración, cómic y manga. En la tableta, a tinta y en acuarela. Personajes, viñetas y retratos de línea. Lo humano y lo urbano. '.repeat(14);
-const RECORTES = 8, letras = $$('#md .letra').map((el, i) => {
+const ORDEN = [0, 8, 1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15], RECORTES = ORDEN.length, letras = $$('#md .letra').map((el, i) => {
   const l = el.textContent.trim();
-  el.innerHTML = Array.from({ length: RECORTES }, (_, k) => `<span class="rec r${k}${k === i * 3 ? ' on' : ''}" data-t="${LETRA_PEQUENA.slice(i * 40 + k * 23)}">${l}</span>`).join('');
-  return { hijos: [...el.children], k: i * 3 };
+  el.innerHTML = ORDEN.map((r, k) => `<span class="rec r${r}${k === i * 6 ? ' on' : ''}" data-t="${LETRA_PEQUENA.slice(i * 40 + k * 23)}">${l}</span>`).join('');
+  return { hijos: [...el.children], k: i * 6 };
 });
 let turno = 0;
 setInterval(() => {
@@ -79,7 +79,7 @@ $$('.menu5').forEach(m => {
 });
 
 // Visor
-const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }, { f: 'iron_boceto', t: 'Iron Man: boceto' }, { f: 'iron_tinta', t: 'Iron Man: entintado' }, { f: 'iron_man', t: 'Iron Man: primeros colores' }, { f: 'iron_color', t: 'Iron Man: color' }], visor = $('#visor');
+const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Marty Supreme' }, { f: 'iron_boceto', t: 'Iron Man: boceto' }, { f: 'iron_tinta', t: 'Iron Man: entintado' }, { f: 'iron_man', t: 'Iron Man: primeros colores' }, { f: 'iron_color', t: 'Iron Man: color' }], visor = $('#visor');
 let n = 0;
 const pon = i => {
   n = (i + todas.length) % todas.length;
@@ -95,21 +95,29 @@ let x0 = null;
 visor.addEventListener('pointerdown', e => { x0 = e.clientX; });
 visor.addEventListener('pointerup', e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 60) pon(n + (d < 0 ? 1 : -1)); x0 = null; });
 
-// Puck: el boceto se entinta y se colorea al bajar
+// Puck y Iron Man: el dibujo pasa por sus fases al bajar. Cada .capa tapa a la anterior
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const pasos = $('.pasos'), capas = $$('.capa'), fases = $$('#fases button');
-let fase = -1, pide = 0;
+const procesos = $$('.pasos').map(el => {
+  const capas = [...el.querySelectorAll('.capa')], fases = [...el.querySelectorAll('.fases button')], n = capas.length;
+  const p = { el, capas, fases, n, fase: -1 };
+  // La capa i se descubre entre ini(i) e ini(i) + .6/n; entre una y otra el dibujo se queda quieto
+  p.ini = i => .1 + i * .8 / n;
+  fases.forEach((b, i) => b.addEventListener('click', () => scrollTo({
+    top: el.getBoundingClientRect().top + scrollY + (el.offsetHeight - innerHeight) * (i ? p.ini(i - 1) + .65 / n : 0), behavior: quieto.matches ? 'auto' : 'smooth' })));
+  return p;
+});
+let pide = 0;
 const pinta = () => {
   pide = 0;
-  const r = pasos.getBoundingClientRect(), q = lim(-r.top / (r.height - innerHeight));
-  capas[0].style.setProperty('--r', lim((q - .12) / .28) * 100 + '%');
-  capas[1].style.setProperty('--r', lim((q - .52) / .34) * 100 + '%');
-  const nf = q < .3 ? 0 : q < .72 ? 1 : 2;
-  if (nf !== fase) { fase = nf; fases.forEach((b, i) => { b.classList.toggle('on', i === nf); b.setAttribute('aria-pressed', i === nf); }); }
+  procesos.forEach(p => {
+    const r = p.el.getBoundingClientRect(), q = lim(-r.top / (r.height - innerHeight));
+    let nf = 0;
+    p.capas.forEach((c, i) => { const v = lim((q - p.ini(i)) / (.6 / p.n)); c.style.setProperty('--r', v * 100 + '%'); if (v > .5) nf = i + 1; });
+    if (nf !== p.fase) { p.fase = nf; p.fases.forEach((b, i) => { b.classList.toggle('on', i === nf); b.setAttribute('aria-pressed', i === nf); }); }
+  });
 };
 const cuadro = () => { if (!pide) pide = requestAnimationFrame(pinta); };
 addEventListener('scroll', cuadro, { passive: true }); addEventListener('resize', cuadro); pinta();
-fases.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: pasos.getBoundingClientRect().top + scrollY + (pasos.offsetHeight - innerHeight) * [0, .45, .95][i], behavior: quieto.matches ? 'auto' : 'smooth' })));
 
 // Las piezas entran desde su lado al llegar a ellas
 const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); entra.unobserve(e.target); } }), { rootMargin: '0px 0px -12%' });
