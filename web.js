@@ -1,18 +1,18 @@
 {
 // Para añadir una obra: guarda la imagen en img/ y añade una línea aquí con su ancho y su alto.
 // Cada fila ocupa todo el ancho y ninguna imagen se recorta: el alto sale solo de sus proporciones.
-// fig = usa el recorte de img/trama/ sobre un fondo (rojo, amarillo, azul o magenta)
+// Los dibujos van siempre con su fondo original. ancha = en el móvil ocupa las dos columnas
 const TINTA = [
-  [{ titulo: 'Blanco <b>y negro</b>', texto: 'Personajes, viñetas y retratos de línea. <b>Toca cualquiera para ampliarla.</b>', w: 100, h: 100 },
-   { f: 'nieve', t: 'En la nieve', w: 1700, h: 1700 }, { f: 'caida', t: 'La caída', w: 1080, h: 1440 }],
-  [{ f: 'law', t: 'Trafalgar Law', w: 1080, h: 1440, fig: 'amarillo' }, { f: 'dos_vinetas', t: 'Dos viñetas', w: 1112, h: 1440 },
-   { f: 'capa', t: 'La capa', w: 1080, h: 1440, fig: 'rojo' }],
-  [{ f: 'retrato_colgante', t: 'Retrato con colgante', w: 1440, h: 1440, fig: 'magenta' }, { sfx: 'ゴゴゴ', w: 1080, h: 1440 },
-   { f: 'retrato_movil', t: 'Frente al espejo', w: 1080, h: 1440, fig: 'azul' }],
+  [{ titulo: 'Blanco <b>y negro</b>', texto: 'Mis personajes, viñetas y retratos de línea. <b>Toca cualquiera para ampliarla.</b>', w: 100, h: 100 },
+   { f: 'nieve', t: 'En la nieve', w: 1700, h: 1700 }, { f: 'caida', t: 'La caída', w: 1080, h: 1440, ancha: 1 }],
+  [{ f: 'en_guardia', t: 'En guardia', w: 1200, h: 1600 }, { f: 'codo_con_codo', t: 'Codo con codo', w: 1186, h: 1600 },
+   { f: 'law', t: 'Trafalgar Law', w: 1080, h: 1440 }],
+  [{ f: 'dos_vinetas', t: 'Dos viñetas', w: 1112, h: 1440 }, { f: 'capa', t: 'La capa', w: 1080, h: 1440 },
+   { f: 'retrato_colgante', t: 'Retrato con colgante', w: 1440, h: 1440 }, { f: 'retrato_movil', t: 'Frente al espejo', w: 1080, h: 1440 }],
 ];
 // Serie urbana. d = descripción
 const CIUDAD = [
-  [{ titulo: 'Lo humano <b>y lo urbano</b>', texto: 'Serie en <b>acuarela y tinta</b> sobre el humano en relación con lo urbano.', w: 125, h: 100 },
+  [{ titulo: 'Lo humano <b>y lo urbano</b>', texto: 'Mi serie en <b>acuarela y tinta</b> sobre el humano en relación con lo urbano.', w: 125, h: 100 },
    { f: 'cafe', w: 990, h: 694, d: 'Dos mujeres en la terraza de un café, con una cerveza y un cóctel en la mesa' },
    { f: 'anden', w: 699, h: 990, d: 'Una persona con maleta espera en un andén azul y rosa junto al tren' }],
   [{ f: 'escaleras', w: 699, h: 990, d: 'Joven con capucha roja y mala cara en las escaleras del metro' },
@@ -27,7 +27,7 @@ const CIUDAD = [
    { f: 'siesta', w: 990, h: 695, d: 'Joven dormida en la cama junto a unos auriculares y un cuaderno' }],
 ];
 const SUELTAS = [
-  { f: 'persecucion', t: 'La persecución' }, { f: 'puck_lapiz', t: 'Puck y el Behelit: lápiz' }, { f: 'puck_tinta', t: 'Puck y el Behelit: tinta' },
+  { f: 'persecucion', t: 'La persecución' }, { f: 'puck_lapiz', t: 'Puck y el Behelit: boceto' }, { f: 'puck_tinta', t: 'Puck y el Behelit: entintado' },
   { f: 'puck_acuarela', t: 'Puck y el Behelit: color' },
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -52,11 +52,10 @@ setInterval(() => {
 
 // Muros de viñetas
 const vineta = x => {
-  const est = `style="--a:${(x.w / x.h).toFixed(4)}"`, cl = x.w >= x.h ? ' ancha' : '';
+  const est = `style="--a:${(x.w / x.h).toFixed(4)}"`, cl = x.ancha || x.w >= x.h ? ' ancha' : '';
   if (x.titulo) return `<div class="celda rotulo${cl}" ${est}><div><h2>${x.titulo}</h2><p>${x.texto}</p></div></div>`;
-  if (x.sfx) return `<div class="celda grito" ${est} aria-hidden="true"><span>${[...x.sfx].join('<br>')}</span></div>`;
-  const src = x.fig ? `img/trama/${x.f}.webp` : x.t ? `img/${x.f}.jpg` : `img/urbano/${x.f}_m.jpg`;
-  return `<button class="celda${cl}${x.fig ? ' fig ' + x.fig : ''}" ${est} data-o="${x.t ? '' : 'urbano/'}${x.f}"><img loading="lazy" src="${src}" width="${x.w}" height="${x.h}" alt="${x.d || x.t}"></button>`;
+  const src = x.t ? `img/${x.f}.jpg` : `img/urbano/${x.f}_m.jpg`;
+  return `<button class="celda${cl}" ${est} data-o="${x.t ? '' : 'urbano/'}${x.f}"><img loading="lazy" src="${src}" width="${x.w}" height="${x.h}" alt="${x.d || x.t}"></button>`;
 };
 const muro = filas => filas.map(f => `<div class="fila">${f.map(vineta).join('')}</div>`).join('');
 $('#manga').innerHTML = muro(TINTA);
@@ -80,7 +79,7 @@ $$('.menu5').forEach(m => {
 });
 
 // Visor
-const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }, { f: 'iron_man', t: 'Iron Man' }], visor = $('#visor');
+const todas = [...SUELTAS, ...URBANO, { f: 'urbano/carpa', t: 'Acuarela, 50 × 70 cm' }, { f: 'futbol', t: 'España 2, Francia 0' }, ...obras(TINTA), { f: 'dream_pagina', t: 'Dream Big' }, { f: 'iron_boceto', t: 'Iron Man: boceto' }, { f: 'iron_tinta', t: 'Iron Man: entintado' }, { f: 'iron_man', t: 'Iron Man: primeros colores' }, { f: 'iron_color', t: 'Iron Man: color' }], visor = $('#visor');
 let n = 0;
 const pon = i => {
   n = (i + todas.length) % todas.length;
@@ -95,6 +94,22 @@ visor.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') pon(n - 1); 
 let x0 = null;
 visor.addEventListener('pointerdown', e => { x0 = e.clientX; });
 visor.addEventListener('pointerup', e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 60) pon(n + (d < 0 ? 1 : -1)); x0 = null; });
+
+// Puck: el boceto se entinta y se colorea al bajar
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const pasos = $('.pasos'), capas = $$('.capa'), fases = $$('#fases button');
+let fase = -1, pide = 0;
+const pinta = () => {
+  pide = 0;
+  const r = pasos.getBoundingClientRect(), q = lim(-r.top / (r.height - innerHeight));
+  capas[0].style.setProperty('--r', lim((q - .12) / .28) * 100 + '%');
+  capas[1].style.setProperty('--r', lim((q - .52) / .34) * 100 + '%');
+  const nf = q < .3 ? 0 : q < .72 ? 1 : 2;
+  if (nf !== fase) { fase = nf; fases.forEach((b, i) => { b.classList.toggle('on', i === nf); b.setAttribute('aria-pressed', i === nf); }); }
+};
+const cuadro = () => { if (!pide) pide = requestAnimationFrame(pinta); };
+addEventListener('scroll', cuadro, { passive: true }); addEventListener('resize', cuadro); pinta();
+fases.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: pasos.getBoundingClientRect().top + scrollY + (pasos.offsetHeight - innerHeight) * [0, .45, .95][i], behavior: quieto.matches ? 'auto' : 'smooth' })));
 
 // Las piezas entran desde su lado al llegar a ellas
 const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ya'); entra.unobserve(e.target); } }), { rootMargin: '0px 0px -12%' });
